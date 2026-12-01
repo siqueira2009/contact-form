@@ -6,41 +6,85 @@
 }
 
 html, body {
-    background-color: #C0B7B7;
+    background: #0568DE;
+    background: linear-gradient(149deg, rgba(5, 104, 222, 1) 0%, rgba(255, 255, 255, 1) 100%);
+}
+
+body {
+    display: flex;
+    height: 100dvh;
+    justify-content: center;
+    align-items: center;
 }
 
 .formContainer {
-    position: relative;
-    background-color: white;
-    left: 20%;
     width: 60%;
-    height: 100vh;
+    height: 90vh;
+
+    background-color: #FFFFFF;
+    border-radius: 12px;
 }
 
 .formContact {
-    position: absolute;
-    top: 10%;
-    left: 10%;
-    width: 80%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    width: 100%;
+    padding: 70px;
+    gap: 0px;
     min-height: 600px;
 }
 
 input, textarea {
     width: 100%;
-    margin-top: 2rem;
-    border: none;
-    border-bottom: 1px solid black;
     padding: 10px;
+    padding-left: 0px;
+
+    border: none;
+    border-bottom: 1px black solid;
+    outline: 0;
+    font-size: 18px;
+
+    transition: all 0.3s;
+}
+
+textarea {
+    min-width: 100%;
+    max-width: 100%;
+}
+
+input:focus, input:not(:placeholder-shown), textarea:focus, textarea:not(:placeholder-shown) {
+    border-color: black;
+}
+
+input::placeholder, textarea::placeholder {
+    color: grey
 }
 
 .submitButton {
-    border: 1px solid black;
-    padding: 1rem;
+    width: 70%;
+    padding: 15px;
+    margin: 0 auto;
+    
+    background-color: #0568DE;
     text-align: center;
-    background-color: white;
     cursor: pointer;
+    color: white;
+    outline: 0;
+    border: 0;
+    border-radius: 8px;
+    font-size: 16px;
+
+    transition: all 0.3s;
 }
 
 .submitButton:hover {
-    opacity: 0.6;
+    width: 100%;
+    border-radius: 100px;
+}
+
+.title {
+    margin-bottom: 10px;
+
+    font-size: 3vw;
 }
