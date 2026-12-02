@@ -17,6 +17,6 @@ app.get('/', (req, res) => {
 });
 
 // Server listening
-app.listen(PORT, () => {
+app.listen(PORT, '0.0.0.0', () => {
     console.log(`✅ Server initialized in port ${PORT}`);
 });
