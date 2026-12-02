@@ -17,41 +17,46 @@ function validateInputs() {
 async function formSubmition(e) {
     e.preventDefault(); // Prevents the reload
         
-        // Builds the payload
-        const formData = {
-            name: nameInput.value,
-            email: emailInput.value,
-            subject: subjectInput.value,
-            message: messageInput.value
-        };
-    
-        // Try to request the email sending
-        try {
-            const response = await fetch('/send-email', {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json'
-                },
-                body: JSON.stringify(formData)
-            });
-    
-            const result = await response.json();
-    
-            // If there is an error, alert it
-            if (!response.ok) {
-                alert(`Failed while trying to send an message (${response.status}). \n\n You can try again.`);
-                return;
-            }
-    
-            if (result.status == 'success') {            
-                nameInput.value = '';
-                emailInput.value = '';
-                subjectInput.value = '';
-                messageInput.value = '';
-            }
-        } catch (error) {
-            console.error('Error while sending message:', error);
+    // Validate the reCAPTCHA
+    const recaptchaToken = grecaptcha.getResponse();
+    if (!recaptchaToken) return alert("Please, complete the reCAPTCHA test!");
+
+    // Builds the payload
+    const formData = {
+        name: nameInput.value,
+        email: emailInput.value,
+        subject: subjectInput.value,
+        message: messageInput.value,
+        'g-recaptcha-response': recaptchaToken
+    };
+
+    // Try to request the email sending
+    try {
+        const response = await fetch('/send-email', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(formData)
+        });
+
+        const result = await response.json();
+
+        // If there is an error, alert it
+        if (!response.ok) {
+            alert(`Failed while trying to send an message (${response.status}). \n\n You can try again.`);
+            return;
         }
+
+        if (result.status == 'success') {            
+            nameInput.value = '';
+            emailInput.value = '';
+            subjectInput.value = '';
+            messageInput.value = '';
+        }
+    } catch (error) {
+        console.error('Error while sending message:', error);
+    }
 }
 
 // Adds all event listeners
