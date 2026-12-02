@@ -1,7 +1,10 @@
 import express from 'express';
-import { emailValidator } from 'deep-email-validator';
+import { validate } from 'deep-email-validator';
 import path from 'path';
 import { fileURLToPath } from 'url';
+
+import { verifyRecaptcha } from './src/utils/recaptcha.js';
+import './src/utils/envConfig.js';
 
 // Variables
 const app = express();
@@ -18,11 +21,17 @@ app.get('/', (req, res) => {
 });
 
 app.post('/send-email', async (req, res) => {
-    const { name, email, subject, message } = req.body;
+    const { name, email, subject, message, recaptchaToken } = req.body;
 
-    if (!name, !email, !subject, !message) return res.status(400).json({ success: false, message: "Missing required fields."})
+    if (!name || !email || !subject || !message || !recaptchaToken) return res.status(400).json({ success: false, message: "Missing required fields."})
 
-    const validationResult = await emailValidator(email);
+    const isRecaptchaValid = await verifyRecaptcha(recaptchaToken);
+    if (!isRecaptchaValid) return res.status(400).json({
+        success: false,
+        message: 'reCAPTCHA validation has failed. Try again, please.'
+    })
+
+    const validationResult = await validate(email);
 
     if (!validationResult.valid) return res.status(400).json({
         success: false,

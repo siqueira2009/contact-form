@@ -60,6 +60,13 @@ input:focus, input:not(:placeholder-shown), textarea:focus, textarea:not(:placeh
     border: 2px solid #0568DE;
 }
 
+#recaptchaContainer {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
 .submitButton {
     width: 70%;
     padding: 15px;

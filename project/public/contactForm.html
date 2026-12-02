@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <link rel="stylesheet" href="./contactForm.css">
-    <link rel="preconnect" href="<https://fonts.gstatic.com>">
-    <link href="<https://fonts.googleapis.com/css2?family=Poppins&display=swap>" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.gstatic.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins&display=swap" rel="stylesheet">
 
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -30,7 +30,14 @@
             
             <br />
 
-            <div class="g-recaptcha" data-sitekey="6LfWYj0uAAAAAPGcGRYSoBjWP_eHD4gGqcXC521R"></div>
+            <div id="recaptchaContainer">
+                <div
+                    class="g-recaptcha"
+                    data-sitekey="6LfWYj0uAAAAAPGcGRYSoBjWP_eHD4gGqcXC521R"
+                    data-callback="onRecaptchaSuccess"
+                    data-expired-callback="onRecaptchaExpired"
+                ></div>
+            </div>
 
             <br />
             
@@ -40,7 +47,7 @@
         </form>
     </div>
 
-    <script src="<https://www.google.com/recaptcha/api.js>" async defer></script>
+    <script src="https://www.google.com/recaptcha/api.js" async defer></script>
     <script src="./contactForm.js"></script>
 </body>
 </html>

@@ -1,16 +1,27 @@
 // Variables
-const contactForm = document.querySelector('.contact-form');
+const contactForm = document.querySelector('.formContact');
 const nameInput = document.getElementById('name');
 const emailInput = document.getElementById('email');
 const subjectInput = document.getElementById('subject');
 const messageInput = document.getElementById('message');
 const submitButton = document.getElementById('submitButton');
 const allInputs = document.querySelectorAll('input, textarea');
+let recaptchaCompleted = false;
 
 // Inputs validator
 function validateInputs() {
-    const valid = [...allInputs].every(input => input.value.trim() != '');
+    const valid = [...allInputs].every(input => input.value.trim() != '') && recaptchaCompleted;
     submitButton.disabled = !valid;
+}
+
+function onRecaptchaSuccess() {
+    recaptchaCompleted = true;
+    validateInputs();
+}
+
+function onRecaptchaExpired() {
+    recaptchaCompleted = false;
+    validateInputs();
 }
 
 // Form submition
@@ -27,7 +38,7 @@ async function formSubmition(e) {
         email: emailInput.value,
         subject: subjectInput.value,
         message: messageInput.value,
-        'g-recaptcha-response': recaptchaToken
+        recaptchaToken: recaptchaToken
     };
 
     // Try to request the email sending
@@ -53,6 +64,9 @@ async function formSubmition(e) {
             emailInput.value = '';
             subjectInput.value = '';
             messageInput.value = '';
+            grecaptcha.reset();
+            recaptchaCompleted = false;
+            validateInputs();
         }
     } catch (error) {
         console.error('Error while sending message:', error);
