@@ -1,4 +1,4 @@
-<img src="./docs/images/banner.svg" width="100%" />
+<img src="./docs/images/banner2.svg" width="100%" />
 
 # Formulário de Contato
 
