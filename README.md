@@ -1,7 +1,5 @@
 <img src="./docs/images/banner.svg" width="100%" />
 
-<br>
-
 # Formulário de Contato
 
 Projeto da disciplina de Programação Web II. Um formulário de contato com validação de dados, proteção por reCAPTCHA e envio de e-mail via SMTP.
