@@ -32,7 +32,7 @@ app.post('/send-email', async (req, res) => {
         message: 'reCAPTCHA validation has failed. Try again, please.'
     })
 
-    const validationResult = await validate(email);
+    const validationResult = await validate({ email, validateSMTP: false });
 
     if (!validationResult.valid) return res.status(400).json({
         success: false,
