@@ -6,12 +6,17 @@ const subjectInput = document.getElementById('subject');
 const messageInput = document.getElementById('message');
 const submitButton = document.getElementById('submitButton');
 const allInputs = document.querySelectorAll('input, textarea');
-const notf = document.getElementById('notf')
+const notf = document.getElementById('notf');
+const notfSound = document.getElementById('notfSound');
 let recaptchaCompleted = false;
 
 // Notification functions
 function notfHandler(show, color, title, message) {
+    
     if (show == true) {
+        notfSound.volume = 1;
+        notfSound.currentTime = 0;
+        notfSound.play();
         notf.classList.add('show')
         notf.querySelector('h2').textContent = title;
         notf.querySelector('p').textContent = message;
