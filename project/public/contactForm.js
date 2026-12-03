@@ -6,7 +6,20 @@ const subjectInput = document.getElementById('subject');
 const messageInput = document.getElementById('message');
 const submitButton = document.getElementById('submitButton');
 const allInputs = document.querySelectorAll('input, textarea');
+const notf = document.getElementById('notf')
 let recaptchaCompleted = false;
+
+// Notification functions
+function notfHandler(show, color, title, message) {
+    if (show == true) {
+        notf.classList.add('show')
+        notf.querySelector('h2').textContent = title;
+        notf.querySelector('p').textContent = message;
+        notf.querySelector('div').style.backgroundColor = color;
+    } else notf.classList.remove('show');
+
+    setTimeout(() => notfHandler(false), 5000);
+}
 
 // Inputs validator
 function validateInputs() {
@@ -14,6 +27,7 @@ function validateInputs() {
     submitButton.disabled = !valid;
 }
 
+// reCAPTCHA functions
 function onRecaptchaSuccess() {
     recaptchaCompleted = true;
     validateInputs();
@@ -55,24 +69,30 @@ async function formSubmition(e) {
 
         // If there is an error, alert it
         if (!response.ok) {
-            alert(`Failed while trying to send an message (${response.status}). \n\n You can try again.`);
+            notfHandler(true, 'red', 'Oops! An error!', 'There was an error while sending email! Please, try again.')
             console.error(`Error with code ${response.status}: ${result.message}`);
+
             recaptchaCompleted = false;
             grecaptcha.reset();
             validateInputs();
+
             return;
         }
 
-        if (result.success) {            
+        if (result.success) {    
+            notfHandler(true, '#4BB543', 'Yupi! Email sent.', 'You email was sent successfully!')
+            
             nameInput.value = '';
             emailInput.value = '';
             subjectInput.value = '';
             messageInput.value = '';
+
             grecaptcha.reset();
             recaptchaCompleted = false;
             validateInputs();
         }
     } catch (error) {
+        notfHandler(true, 'red', 'Oops! An error!', 'There was an error while sending email! Please, try again.')
         console.error('Error while sending message:', error);
     }
 }

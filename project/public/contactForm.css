@@ -18,6 +18,32 @@ body {
     align-items: center;
 }
 
+#notf.show {
+    opacity: 1;
+}
+
+#notf {
+    opacity: 0;
+    position: absolute;
+    width: 350px;
+    top: 20px;
+    left: 20px;
+    padding: 15px;
+
+    background-color: #FFFFFF;
+    border-radius: 12px;
+    border: 2px solid #B3B3B3;
+
+    transition: all 0.3s;
+}
+
+#notf #hr {
+    margin-top: 5px;
+    width: 100%;
+    height: 3px;
+    border-radius: 100px;
+}
+
 .formContainer {
     width: 60%;
     height: fit-content;
