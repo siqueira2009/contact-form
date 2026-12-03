@@ -1,9 +1,9 @@
+// Imports
 import express from 'express';
 import path from 'path';
 import { fileURLToPath } from 'url';
-
-import './src/utils/envConfig.js';
 import emailRoutes from './src/routes/emailRoutes.js';
+import './src/utils/envConfig.js';
 
 // Variables
 const app = express();
@@ -16,7 +16,6 @@ app.use(express.json());
 
 // Routes
 app.use('/email', emailRoutes);
-
 app.get('/', (_, res) => res.sendFile(path.join(__dirname, 'public', 'contactForm.html')));
 
 // Server listening

@@ -1,41 +1,25 @@
-import validate from "deep-email-validator";
-import nodemailer from "nodemailer";
+import * as validators from '../utils/validators.js';
 import { createError } from "../utils/errors.js";
-import { verifyRecaptcha } from "../utils/recaptcha.js";
+import { sendMail } from "../utils/email.js";
 
+// Function responsible for sending the e-mail logic
 export async function emailSend(body) {
+    // Get the data from the body
     const { name, email, subject, message, recaptchaToken } = body;
 
-    if (!name || !email || !subject || !message || !recaptchaToken)
+    // Validations
+    if (validators.emailBody([name, email, subject, message, recaptchaToken]) == false)
         throw createError(400, 'Missing required fields.');
 
-    const recaptchaValidation = await verifyRecaptcha(recaptchaToken);
-    if (!recaptchaValidation)
+    if (await validators.recaptcha(recaptchaToken) == false)
         throw createError(400, 'reCAPTCHA validation has failed. Try again.');
 
-    const emailValidation = await validate({ email, validateSMTP: false });
-    if (!emailValidation.valid)
-        throw createError(400, "The used e-mail is not valid. Try another.", emailValidation.reason);
+    if (await validators.emailSyntax(email) == false)
+        throw createError(400, "The used e-mail is not valid. Try another.", emailValidation[1]);
 
-    const transporter = nodemailer.createTransport({
-        host: process.env.SMTP_HOST,
-        port: process.env.SMTP_PORT,
-        secure: false,
-        auth: {
-            user: process.env.SMTP_USER,
-            pass: process.env.SMTP_PASS
-        }
-    });
-
-    const mailOptions = {
-        from: email,
-        to: process.env.EMAIL_TO,
-        subject,
-        text: message
-    };
-
-    transporter.sendMail(mailOptions, (error, _) => {
-        if (error) throw createError(500, 'Error while sending e-mail.');
-        else return true;
-    });
+    // Sends the e-mail, using the util function
+    const mailResponse = await sendMail(email, subject, message);
+    
+    if (!mailResponse[0]) throw createError(500, `Error while sending e-mail: ${mailResponse[1]}`)
+    else return true;
 }

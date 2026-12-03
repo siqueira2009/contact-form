@@ -8,7 +8,7 @@ export async function emailSend(req, res) {
 
         res.status(200).json({ success: true, message: "E-mail successfully sent." });
     } catch (error) {
-        console.error(`[${error.status}] There was an error while sending e-mail: ${error.message}.`);
-        res.status(error.status).json({ success: false, message: error.message, extra: [...error.extra] });
+        console.error(`[${error.status}] ${error.message}`);
+        res.status(error.status).json({ success: false, message: error.message, extra: error.extra ? [...error.extra] : null });
     }
 }
