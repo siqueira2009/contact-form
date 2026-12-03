@@ -11,14 +11,15 @@
     <title>Contact Form</title>
 </head>
 <body>
+    <!-- Notification  -->
     <div id="notf">
-        <h2>E-mail enviado</h2>
-        <p>O e-mail foi enviado com sucesso.</p>
+        <h2></h2>
+        <p></p>
 
         <div id="hr"></div>
     </div>
 
-
+    <!-- Form for sending the e-mail -->
     <div class="formContainer">
         <form class="formContact">
             <h1 class="title">Contact</h1>
@@ -55,10 +56,12 @@
         </form>
     </div>
 
+    <!-- Notification sound -->
     <audio style="display: none" id="notfSound" preload="auto">
         <source src="./assets/pop.wav" type="audio/wav">
     </audio>
 
+    <!-- Scripts -->
     <script src="https://www.google.com/recaptcha/api.js" async defer></script>
     <script src="./contactForm.js"></script>
 </body>

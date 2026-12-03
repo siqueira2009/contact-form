@@ -1,4 +1,4 @@
-// Variables
+// Element Variables
 const contactForm = document.querySelector('.formContact');
 const nameInput = document.getElementById('name');
 const emailInput = document.getElementById('email');
@@ -8,6 +8,8 @@ const submitButton = document.getElementById('submitButton');
 const allInputs = document.querySelectorAll('input, textarea');
 const notf = document.getElementById('notf');
 const notfSound = document.getElementById('notfSound');
+
+// Local Variables
 let recaptchaCompleted = false;
 let notificationTimeout;
 
