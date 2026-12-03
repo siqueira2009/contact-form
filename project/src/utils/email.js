@@ -23,7 +23,7 @@ export async function sendMail(email, subject, message) {
 
     // Sends the e-mail using the transporter
     try {
-        transporter.sendMail(mailOptions);
+        await transporter.sendMail(mailOptions);
         return [true];
     } catch (error) {
         return [false, error];

@@ -14,8 +14,9 @@ export async function emailSend(body) {
     if (await validators.recaptcha(recaptchaToken) == false)
         throw createError(400, 'reCAPTCHA validation has failed. Try again.');
 
-    if (await validators.emailSyntax(email) == false)
-        throw createError(400, "The used e-mail is not valid. Try another.", emailValidation[1]);
+    const [isValid, reason] = await validators.emailSyntax(email);
+    if (!isValid)
+        throw createError(400, "The used e-mail is not valid. Try another.", reason);
 
     // Sends the e-mail, using the util function
     const mailResponse = await sendMail(email, subject, message);
