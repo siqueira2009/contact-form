@@ -56,10 +56,14 @@ async function formSubmition(e) {
         // If there is an error, alert it
         if (!response.ok) {
             alert(`Failed while trying to send an message (${response.status}). \n\n You can try again.`);
+            console.error(`Error with code ${response.status}: ${result.message}`);
+            recaptchaCompleted = false;
+            grecaptcha.reset();
+            validateInputs();
             return;
         }
 
-        if (result.status == 'success') {            
+        if (result.success) {            
             nameInput.value = '';
             emailInput.value = '';
             subjectInput.value = '';
