@@ -9,21 +9,24 @@ const allInputs = document.querySelectorAll('input, textarea');
 const notf = document.getElementById('notf');
 const notfSound = document.getElementById('notfSound');
 let recaptchaCompleted = false;
+let notificationTimeout;
 
 // Notification functions
 function notfHandler(show, color, title, message) {
-    
+    clearTimeout(notificationTimeout);
+
     if (show == true) {
         notfSound.volume = 1;
         notfSound.currentTime = 0;
         notfSound.play();
+
+        notificationTimeout = setTimeout(() => notfHandler(false), 5000);
+
         notf.classList.add('show')
         notf.querySelector('h2').textContent = title;
         notf.querySelector('p').textContent = message;
         notf.querySelector('div').style.backgroundColor = color;
     } else notf.classList.remove('show');
-
-    setTimeout(() => notfHandler(false), 5000);
 }
 
 // Inputs validator
@@ -49,7 +52,7 @@ async function formSubmition(e) {
         
     // Validate the reCAPTCHA
     const recaptchaToken = grecaptcha.getResponse();
-    if (!recaptchaToken) return alert("Please, complete the reCAPTCHA test!");
+    if (!recaptchaToken) return notfHandler(true, "red", "Error", "Please, complete the reCAPTCHA first!");
 
     // Builds the payload
     const formData = {
@@ -57,12 +60,12 @@ async function formSubmition(e) {
         email: emailInput.value,
         subject: subjectInput.value,
         message: messageInput.value,
-        recaptchaToken: recaptchaToken
+        recaptchaToken
     };
 
     // Try to request the email sending
     try {
-        const response = await fetch('/send-email', {
+        const response = await fetch('/email/send', {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json'
@@ -85,7 +88,7 @@ async function formSubmition(e) {
         }
 
         if (result.success) {    
-            notfHandler(true, '#4BB543', 'Yupi! Email sent.', 'You email was sent successfully!')
+            notfHandler(true, '#4BB543', 'Yupi! Email sent.', 'Your email was sent successfully!')
             
             nameInput.value = '';
             emailInput.value = '';
